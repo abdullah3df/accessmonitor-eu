@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Accessibility Monitoring — EAA/WCAG Checks &amp; Fixes for Shopify and WooCommerce</title>
+<meta name="description" content="Monthly accessibility scanning and monitoring for Shopify and WooCommerce shops selling to EU consumers. Full scan, top 5 critical errors, ready-to-paste code fixes. From €29/month.">
+<style>
+:root{
+  --ink:#16202e; --ink2:#33475e; --bg:#ffffff; --bg2:#f2f5f9;
+  --navy:#0f2a4a; --navy2:#0a1e36; --accent:#0b5cad; --accent-d:#084a8a;
+  --gold:#ffc94d; --line:#c9d4e2; --ok:#0e6b3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--accent-d);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{left:8px;top:8px;color:#fff}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{background:var(--navy2);color:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:.2px}
+.logo span{color:var(--gold)}
+nav.main a{color:#fff;margin-left:20px;font-weight:600}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:56px 0 48px}
+.hero h1{font-size:34px;line-height:1.25;margin:0 0 16px}
+.hero p.lead{font-size:20px;color:#e8eef6;margin:0 0 26px;max-width:44em}
+.btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:800;
+  padding:14px 26px;border-radius:6px;text-decoration:none;border:2px solid var(--gold);font-size:18px}
+.btn:hover{background:#ffd97a}
+.btn.secondary{background:transparent;color:#fff;border-color:#fff}
+.hero .note{color:#c9d6e6;font-size:15px;margin-top:14px}
+section{padding:44px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:26px;margin:0 0 14px;color:var(--navy2)}
+h3{font-size:19px;margin:0 0 8px;color:var(--navy2)}
+p{margin:0 0 14px}
+ul.check{list-style:none;padding:0;margin:0 0 8px}
+ul.check li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:9px;
+  border-left:4px solid var(--ok);border-bottom:4px solid var(--ok);transform:rotate(-45deg)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr 1fr}.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.card .price{font-size:30px;font-weight:800;color:var(--navy2);margin:6px 0}
+.card .per{color:var(--ink2);font-size:15px}
+.card.featured{border:3px solid var(--navy)}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;
+  padding:3px 10px;border-radius:999px;margin-bottom:8px}
+form.scan{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+form.scan label{display:block;font-weight:700;margin:0 0 6px}
+form.scan input{width:100%;padding:12px;border:2px solid #7d92ab;border-radius:6px;font-size:17px;margin:0 0 16px}
+form.scan button{background:var(--navy);color:#fff;font-weight:800;border:0;border-radius:6px;
+  padding:14px 26px;font-size:18px;cursor:pointer;width:100%}
+form.scan button:hover{background:var(--navy2)}
+.hint{font-size:14px;color:var(--ink2);margin-top:-8px}
+details{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 10px;padding:4px 18px}
+summary{font-weight:700;cursor:pointer;padding:12px 0;color:var(--navy2)}
+details p{padding-bottom:14px}
+footer.site{background:var(--navy2);color:#dbe5f1;padding:34px 0;font-size:15px}
+footer.site a{color:#fff}
+.small{font-size:14px;color:var(--ink2)}
+.hero .small{color:#c9d6e6}
+strong.law{color:var(--gold)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AccessMonitor EU — home">Access<span>Monitor</span> EU</a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#law">The law</a>
+      <a href="#service">What you get</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Accessibility scanning &amp; monitoring for Shopify and WooCommerce shops</h1>
+    <p class="lead">The European Accessibility Act is in force. We scan your shop every month,
+    show you the 5 most critical accessibility errors, and give you the exact code fixes —
+    then keep monitoring so the errors don’t come back.</p>
+    <p>
+      <a class="btn" href="#free-scan">Get a free scan of your shop</a>
+      <a class="btn secondary" href="#pricing">See pricing</a>
+    </p>
+    <p class="note">Free scan: no account, no payment, no obligation. You receive your shop’s real results by email.</p>
+  </div>
+</div>
+
+<section id="law" aria-labelledby="law-h">
+  <div class="wrap">
+    <h2 id="law-h">Why this matters now: the European Accessibility Act</h2>
+    <p>The <strong class="law" style="color:#0a1e36">European Accessibility Act (Directive (EU) 2019/882)</strong>
+    has applied since <strong>28 June 2025</strong>. E-commerce services sold to consumers in the EU must meet
+    accessibility requirements (in practice, WCAG 2.1 AA via the EN 301 549 standard). National market-surveillance
+    authorities can require corrections and impose fines — in Germany, for example, up to €100,000 under the BFSG.</p>
+    <p><strong>Honest note on who is exempt:</strong> microenterprises <em>providing services</em>
+    (fewer than 10 employees and annual turnover or balance sheet of €2 million or less) are exempt from the Act’s
+    service requirements. If that is you, you do not legally need this service. If you are above that threshold —
+    or you sell through marketplaces and partners who require compliance — read on.</p>
+    <p>Accessibility errors also cost you sales today: a checkout that a screen reader, keyboard user, or
+    customer with low vision cannot complete is a checkout that does not convert.</p>
+  </div>
+</section>
+
+<section id="service" class="alt" aria-labelledby="service-h">
+  <div class="wrap">
+    <h2 id="service-h">What you get every month</h2>
+    <ul class="check">
+      <li><strong>Full-shop scan</strong> — homepage, category, product, cart and checkout pages checked against WCAG 2.1 AA criteria.</li>
+      <li><strong>Your top 5 critical errors</strong> — ranked by real impact on customers, explained in plain language, not raw tool output.</li>
+      <li><strong>Ready-to-paste code fixes</strong> — for each critical error you get the corrected code or the exact theme setting to change, written for Shopify and WooCommerce themes.</li>
+      <li><strong>Continuous monitoring</strong> — we re-scan monthly and alert you when a fixed error returns (theme updates and new apps bring errors back).</li>
+      <li><strong>A dated record</strong> — every scan is stored with its date, so you can show what you checked and when.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <h2 id="pricing-h">Pricing</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Shop Basic</h3>
+        <p class="price">€29<span class="per"> / month</span></p>
+        <p>For a single small shop.</p>
+        <ul>
+          <li>Monthly full-shop scan</li>
+          <li>Top 5 critical errors with fixes</li>
+          <li>Regression alerts</li>
+        </ul>
+      </article>
+      <article class="card featured">
+        <span class="tag">Most shops choose this</span>
+        <h3>Shop Plus</h3>
+        <p class="price">€59<span class="per"> / month</span></p>
+        <p>For growing shops that change often.</p>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>Scans after every theme or app change</li>
+          <li>Fixes for the top 10 errors</li>
+          <li>Priority email support</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Agency White-label</h3>
+        <p class="price">€149<span class="per"> / month</span></p>
+        <p>For agencies managing client shops.</p>
+        <ul>
+          <li>Reports under your own brand</li>
+          <li>Multiple client shops</li>
+          <li>One combined monthly summary</li>
+        </ul>
+      </article>
+    </div>
+    <p class="small">All plans: cancel any time, no setup fee, prices exclude VAT where applicable.
+    Start with the free scan — paid plans only make sense if your free results show real errors.</p>
+  </div>
+</section>
+
+<section id="free-scan" class="alt" aria-labelledby="scan-h">
+  <div class="wrap">
+    <h2 id="scan-h">Get a free scan of your shop</h2>
+    <p>Enter your shop address and your email. We will scan your shop and send you the results —
+    your critical errors and what fixing them involves. Free, with no obligation to buy anything.</p>
+    <form class="scan" id="scanForm" action="mailto:abdullah.hkatm@gmail.com" method="get">
+      <label for="shopUrl">Your shop’s web address</label>
+      <input id="shopUrl" name="shop" type="url" inputmode="url" autocomplete="url"
+             placeholder="https://your-shop.example" required>
+      <label for="ownerEmail">Your email address</label>
+      <input id="ownerEmail" name="email" type="email" autocomplete="email"
+             placeholder="you@your-shop.example" required>
+      <p class="hint" id="formHint">Submitting opens your email program with a pre-filled message to us — just press send.</p>
+      <button type="submit" aria-describedby="formHint">Request my free scan</button>
+    </form>
+    <p class="small">Prefer to write directly? Email
+      <a href="mailto:abdullah.hkatm@gmail.com?subject=Free%20accessibility%20scan%20request">abdullah.hkatm@gmail.com</a>
+      with your shop address.</p>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <details>
+      <summary>Does the European Accessibility Act apply to my shop?</summary>
+      <p>If you sell products or services online to consumers in the EU and you are above the microenterprise
+      threshold (10 or more employees, or more than €2 million in annual turnover/balance sheet), the Act’s
+      e-commerce requirements generally apply to you since 28 June 2025 — including if your company is based
+      outside the EU but sells to EU consumers. This page is general information, not legal advice; for a
+      binding assessment, ask a lawyer in your market.</p>
+    </details>
+    <details>
+      <summary>I am a very small business. Am I exempt?</summary>
+      <p>Microenterprises providing services (fewer than 10 employees and €2 million or less in turnover or
+      balance-sheet total) are exempt from the Act’s service requirements. Product-related obligations can
+      differ. If you are exempt, we will tell you so when you request a scan — we do not sell a legal
+      obligation you do not have.</p>
+    </details>
+    <details>
+      <summary>What exactly does the scan check?</summary>
+      <p>We check your shop’s key pages against WCAG 2.1 AA criteria as referenced by EN 301 549: things like
+      missing text alternatives for images, form fields without labels, insufficient colour contrast,
+      keyboard traps, and heading structures that screen readers cannot follow. You receive the 5 most
+      critical errors first, each with a ready-to-paste fix, and the full list in your monthly report.</p>
+    </details>
+    <details>
+      <summary>Can I cancel at any time?</summary>
+      <p>Yes. Plans are monthly and can be cancelled at any time with effect from the next billing month.
+      There is no setup fee and no minimum term. The free scan carries no obligation at all.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>AccessMonitor EU</strong> — accessibility scanning and monitoring for online shops.</p>
+    <p>Contact: <a href="mailto:abdullah.hkatm@gmail.com">abdullah.hkatm@gmail.com</a></p>
+    <p>This page is itself built to the standard we sell: one main heading, labelled form fields,
+    strong colour contrast, and descriptive links — check it with any accessibility tool.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('scanForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var shop = document.getElementById('shopUrl').value.trim();
+  var email = document.getElementById('ownerEmail').value.trim();
+  var subject = encodeURIComponent('Free accessibility scan request — ' + shop);
+  var body = encodeURIComponent('Hello,\n\nPlease run a free accessibility scan of my shop.\n\nShop: ' + shop + '\nMy email: ' + email + '\n\nThank you.');
+  window.location.href = 'mailto:abdullah.hkatm@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
