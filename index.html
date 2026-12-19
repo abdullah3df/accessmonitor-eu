@@ -175,7 +175,7 @@ strong.law{color:var(--gold)}
     <h2 id="scan-h">Get a free scan of your shop</h2>
     <p>Enter your shop address and your email. We will scan your shop and send you the results —
     your critical errors and what fixing them involves. Free, with no obligation to buy anything.</p>
-    <form class="scan" id="scanForm" action="mailto:abdullah.hkatm@gmail.com" method="get">
+    <form class="scan" id="scanForm" action="mailto:accessmonitoreu@gmail.com" method="get">
       <label for="shopUrl">Your shop’s web address</label>
       <input id="shopUrl" name="shop" type="url" inputmode="url" autocomplete="url"
              placeholder="https://your-shop.example" required>
@@ -186,7 +186,7 @@ strong.law{color:var(--gold)}
       <button type="submit" aria-describedby="formHint">Request my free scan</button>
     </form>
     <p class="small">Prefer to write directly? Email
-      <a href="mailto:abdullah.hkatm@gmail.com?subject=Free%20accessibility%20scan%20request">abdullah.hkatm@gmail.com</a>
+      <a href="mailto:accessmonitoreu@gmail.com?subject=Free%20accessibility%20scan%20request">accessmonitoreu@gmail.com</a>
       with your shop address.</p>
   </div>
 </section>
@@ -228,7 +228,7 @@ strong.law{color:var(--gold)}
 <footer class="site">
   <div class="wrap">
     <p><strong>AccessMonitor EU</strong> — accessibility scanning and monitoring for online shops.</p>
-    <p>Contact: <a href="mailto:abdullah.hkatm@gmail.com">abdullah.hkatm@gmail.com</a></p>
+    <p>Contact: <a href="mailto:accessmonitoreu@gmail.com">accessmonitoreu@gmail.com</a></p>
     <p>This page is itself built to the standard we sell: one main heading, labelled form fields,
     strong colour contrast, and descriptive links — check it with any accessibility tool.</p>
   </div>
@@ -241,7 +241,7 @@ document.getElementById('scanForm').addEventListener('submit', function (e) {
   var email = document.getElementById('ownerEmail').value.trim();
   var subject = encodeURIComponent('Free accessibility scan request — ' + shop);
   var body = encodeURIComponent('Hello,\n\nPlease run a free accessibility scan of my shop.\n\nShop: ' + shop + '\nMy email: ' + email + '\n\nThank you.');
-  window.location.href = 'mailto:abdullah.hkatm@gmail.com?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:accessmonitoreu@gmail.com?subject=' + subject + '&body=' + body;
 });
 </script>
 </body>
