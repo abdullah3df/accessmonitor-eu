@@ -80,6 +80,7 @@ strong.law{color:var(--gold)}
       <a href="#service">What you get</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="free-check.html">Free check</a>
     </nav>
   </div>
 </header>
@@ -92,7 +93,7 @@ strong.law{color:var(--gold)}
     show you the 5 most critical accessibility errors, and give you the exact code fixes —
     then keep monitoring so the errors don’t come back.</p>
     <p>
-      <a class="btn" href="#free-scan">Get a free scan of your shop</a>
+      <a class="btn" href="free-check.html">Get a free scan of your shop</a>
       <a class="btn secondary" href="#pricing">See pricing</a>
     </p>
     <p class="note">Free scan: no account, no payment, no obligation. You receive your shop’s real results by email.</p>
@@ -175,15 +176,17 @@ strong.law{color:var(--gold)}
     <h2 id="scan-h">Get a free scan of your shop</h2>
     <p>Enter your shop address and your email. We will scan your shop and send you the results —
     your critical errors and what fixing them involves. Free, with no obligation to buy anything.</p>
-    <form class="scan" id="scanForm" action="mailto:accessmonitoreu@gmail.com" method="get">
+    <form class="scan" id="scanForm" method="post" novalidate>
       <label for="shopUrl">Your shop’s web address</label>
       <input id="shopUrl" name="shop" type="url" inputmode="url" autocomplete="url"
              placeholder="https://your-shop.example" required>
       <label for="ownerEmail">Your email address</label>
       <input id="ownerEmail" name="email" type="email" autocomplete="email"
              placeholder="you@your-shop.example" required>
-      <p class="hint" id="formHint">Submitting opens your email program with a pre-filled message to us — just press send.</p>
+      <p class="hint" id="formHint">Submitting sends your request straight to our inbox — no email program needed.
+      We reply with your shop’s results, free and with no obligation.</p>
       <button type="submit" aria-describedby="formHint">Request my free scan</button>
+      <p id="formStatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
     </form>
     <p class="small">Prefer to write directly? Email
       <a href="mailto:accessmonitoreu@gmail.com?subject=Free%20accessibility%20scan%20request">accessmonitoreu@gmail.com</a>
@@ -235,14 +238,51 @@ strong.law{color:var(--gold)}
 </footer>
 
 <script>
-document.getElementById('scanForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var shop = document.getElementById('shopUrl').value.trim();
-  var email = document.getElementById('ownerEmail').value.trim();
-  var subject = encodeURIComponent('Free accessibility scan request — ' + shop);
-  var body = encodeURIComponent('Hello,\n\nPlease run a free accessibility scan of my shop.\n\nShop: ' + shop + '\nMy email: ' + email + '\n\nThank you.');
-  window.location.href = 'mailto:accessmonitoreu@gmail.com?subject=' + subject + '&body=' + body;
-});
+(function () {
+  var form = document.getElementById('scanForm');
+  var status = document.getElementById('formStatus');
+  var ENDPOINT = 'https://formsubmit.co/ajax/accessmonitoreu@gmail.com';
+  function mailtoFallback(shop, email) {
+    var subject = encodeURIComponent('Free accessibility scan request — ' + shop);
+    var body = encodeURIComponent('Hello,\n\nPlease run a free accessibility scan of my shop.\n\nShop: ' + shop + '\nMy email: ' + email + '\n\nThank you.');
+    window.location.href = 'mailto:accessmonitoreu@gmail.com?subject=' + subject + '&body=' + body;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var shop = document.getElementById('shopUrl').value.trim();
+    var email = document.getElementById('ownerEmail').value.trim();
+    if (!shop || !email) {
+      status.textContent = 'Please enter both your shop address and your email address.';
+      return;
+    }
+    status.textContent = 'Sending your request…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        'Shop': shop,
+        'Email': email,
+        '_subject': 'Free accessibility scan request — ' + shop,
+        '_template': 'table',
+        '_captcha': 'false',
+        '_honey': ''
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        if (data && (data.success === 'true' || data.success === true)) {
+          status.textContent = 'Thank you — your request is with us. We will email your free results to ' + email + '.';
+          form.reset();
+        } else {
+          status.textContent = 'The direct send did not go through, so we will open your email program instead — just press send there.';
+          mailtoFallback(shop, email);
+        }
+      })
+      .catch(function () {
+        status.textContent = 'The direct send did not go through, so we will open your email program instead — just press send there.';
+        mailtoFallback(shop, email);
+      });
+  });
+})();
 </script>
 </body>
 </html>

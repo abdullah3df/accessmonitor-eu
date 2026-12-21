@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Accessibility Check for Your Shop — AccessMonitor EU</title>
+<meta name="description" content="Request a free accessibility check of your Shopify or WooCommerce shop. Real findings from your own pages, sent as a short PDF report. No account, no payment, no obligation.">
+<style>
+:root{
+  --ink:#16202e; --ink2:#33475e; --bg:#ffffff; --bg2:#f2f5f9;
+  --navy:#0f2a4a; --navy2:#0a1e36; --accent:#0b5cad; --accent-d:#084a8a;
+  --gold:#ffc94d; --line:#c9d4e2; --ok:#0e6b3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--accent-d);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{left:8px;top:8px;color:#fff}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{background:var(--navy2);color:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;letter-spacing:.2px}
+.logo span{color:var(--gold)}
+nav.main a{color:#fff;margin-left:20px;font-weight:600}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:52px 0 44px}
+.hero h1{font-size:32px;line-height:1.25;margin:0 0 14px}
+.hero p.lead{font-size:19px;color:#e8eef6;margin:0 0 10px;max-width:42em}
+.hero .note{color:#c9d6e6;font-size:15px;margin-top:6px}
+section{padding:42px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:25px;margin:0 0 14px;color:var(--navy2)}
+h3{font-size:19px;margin:0 0 8px;color:var(--navy2)}
+p{margin:0 0 14px}
+ul.check{list-style:none;padding:0;margin:0 0 8px}
+ul.check li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:9px;
+  border-left:4px solid var(--ok);border-bottom:4px solid var(--ok);transform:rotate(-45deg)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.card .step{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;
+  padding:3px 10px;border-radius:999px;margin-bottom:8px}
+form.scan{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+form.scan label{display:block;font-weight:700;margin:0 0 6px}
+form.scan input{width:100%;padding:12px;border:2px solid #7d92ab;border-radius:6px;font-size:17px;margin:0 0 16px;min-height:48px}
+form.scan button{background:var(--navy);color:#fff;font-weight:800;border:0;border-radius:6px;
+  padding:14px 26px;font-size:18px;cursor:pointer;width:100%;min-height:52px}
+form.scan button:hover{background:var(--navy2)}
+.hint{font-size:14px;color:var(--ink2);margin-top:-8px}
+.trust{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;background:#fff;padding:18px 20px}
+footer.site{background:var(--navy2);color:#dbe5f1;padding:34px 0;font-size:15px}
+footer.site a{color:#fff}
+.small{font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="AccessMonitor EU — home">Access<span>Monitor</span> EU</a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html#law">The law</a>
+      <a href="index.html#service">What you get</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>Free accessibility check for your shop</h1>
+    <p class="lead">Tell us your shop address and we will check your real pages — homepage, a product
+    page and your cart — against WCAG 2.1 AA, the standard behind the European Accessibility Act.
+    You receive a short PDF report with your actual findings.</p>
+    <p class="note">Free means free: no account, no payment, no obligation — and if your shop is exempt
+    from the Act, we will tell you that instead of selling you anything.</p>
+  </div>
+</div>
+
+<section aria-labelledby="gets-h">
+  <div class="wrap">
+    <h2 id="gets-h">What you get</h2>
+    <ul class="check">
+      <li><strong>Your top critical errors</strong> — the 3–5 findings that matter most, each with the exact page and element where we found it.</li>
+      <li><strong>Plain-language explanations</strong> — what each error means for a real customer using a screen reader, keyboard or low vision, not raw tool output.</li>
+      <li><strong>What fixing involves</strong> — for every finding, the concrete change your theme needs.</li>
+      <li><strong>An honest scope note</strong> — what this free check covers and what it does not (checkout and contrast measurement are part of the paid monitoring).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="step">Step 1</span>
+        <h3>You send two things</h3>
+        <p>Your shop’s web address and your email — that is all the form below asks for.</p>
+      </article>
+      <article class="card">
+        <span class="step">Step 2</span>
+        <h3>We check your shop</h3>
+        <p>We review your homepage, a product page and your cart against WCAG 2.1 AA criteria and
+        rank the findings by real customer impact.</p>
+      </article>
+      <article class="card">
+        <span class="step">Step 3</span>
+        <h3>Your report arrives by email</h3>
+        <p>A short PDF from accessmonitoreu@gmail.com, within one business day. Read it, fix what
+        you want, ignore the rest — nothing follows unless you ask.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="form-h">
+  <div class="wrap">
+    <h2 id="form-h">Request your free check</h2>
+    <form class="scan" id="scanForm" method="post" novalidate>
+      <label for="shopUrl">Your shop’s web address</label>
+      <input id="shopUrl" name="shop" type="url" inputmode="url" autocomplete="url"
+             placeholder="https://your-shop.example" required>
+      <label for="ownerEmail">Your email address</label>
+      <input id="ownerEmail" name="email" type="email" autocomplete="email"
+             placeholder="you@your-shop.example" required>
+      <p class="hint" id="formHint">Submitting sends your request straight to our inbox — no email program needed.</p>
+      <button type="submit" aria-describedby="formHint">Request my free check</button>
+      <p id="formStatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
+    </form>
+    <p class="small" style="margin-top:14px">Prefer to write directly? Email
+      <a href="mailto:accessmonitoreu@gmail.com?subject=Free%20accessibility%20scan%20request">accessmonitoreu@gmail.com</a>
+      with your shop address.</p>
+
+    <div class="trust" style="margin-top:22px">
+      <h3>No strings attached</h3>
+      <p style="margin:0">One email with your report — no newsletter, no spam, and we never share your
+      address. If you later want your shop monitored every month, plans start at €29/month and cancel
+      any time; the free check stays free whether you buy or not.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>AccessMonitor EU</strong> — accessibility scanning and monitoring for online shops.</p>
+    <p>Contact: <a href="mailto:accessmonitoreu@gmail.com">accessmonitoreu@gmail.com</a> ·
+    <a href="index.html">About the service, pricing and FAQ</a></p>
+    <p>This page is itself built to the standard we sell: one main heading, labelled form fields,
+    strong colour contrast, and descriptive links — check it with any accessibility tool.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('scanForm');
+  var status = document.getElementById('formStatus');
+  var ENDPOINT = 'https://formsubmit.co/ajax/accessmonitoreu@gmail.com';
+  function mailtoFallback(shop, email) {
+    var subject = encodeURIComponent('Free accessibility scan request — ' + shop);
+    var body = encodeURIComponent('Hello,\n\nPlease run a free accessibility scan of my shop.\n\nShop: ' + shop + '\nMy email: ' + email + '\n\nThank you.');
+    window.location.href = 'mailto:accessmonitoreu@gmail.com?subject=' + subject + '&body=' + body;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var shop = document.getElementById('shopUrl').value.trim();
+    var email = document.getElementById('ownerEmail').value.trim();
+    if (!shop || !email) {
+      status.textContent = 'Please enter both your shop address and your email address.';
+      return;
+    }
+    status.textContent = 'Sending your request…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        'Shop': shop,
+        'Email': email,
+        '_subject': 'Free accessibility scan request — ' + shop,
+        '_template': 'table',
+        '_captcha': 'false',
+        '_honey': ''
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        if (data && (data.success === 'true' || data.success === true)) {
+          status.textContent = 'Thank you — your request is with us. We will email your free report to ' + email + '.';
+          form.reset();
+        } else {
+          status.textContent = 'The direct send did not go through, so we will open your email program instead — just press send there.';
+          mailtoFallback(shop, email);
+        }
+      })
+      .catch(function () {
+        status.textContent = 'The direct send did not go through, so we will open your email program instead — just press send there.';
+        mailtoFallback(shop, email);
+      });
+  });
+})();
+</script>
+</body>
+</html>
